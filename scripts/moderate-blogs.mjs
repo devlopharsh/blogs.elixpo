@@ -150,7 +150,8 @@ function app(cfg, fetchImpl) {
       if (cfg.backfill) q.set('backfill', '1');
       if (cfg.blogId) q.set('blogId', cfg.blogId);
       const res = await fetchImpl(`${cfg.appUrl}/api/moderation/queue?${q}`, { headers });
-      if (!res.ok) throw new Error(`Moderation queue returned HTTP ${res.status}`);
+      const body = await res.text().catch(() => '');
+      if (!res.ok) throw new Error(`Moderation queue returned HTTP ${res.status}: ${body}`);
       return res.json();
     },
     async result(payload) {
